@@ -289,6 +289,10 @@ These practices take minutes, not hours. Together they make AI use safer, cheape
 
 A privacy-focused AI agent can still help you organize, draft, and plan, as long as it runs on your own machine. Use local models, local MCP tools, and avoid typing private data into cloud services. If a tool is unclear, assume it may store your data and choose the local option.
 
+## Extending privacy habits beyond the guide
+
+The fifteen practices listed in the extended section are a starting point. You can add your own: track which prompts worked best, note which MCP servers you trust most, or record how often your local model surprised you with useful answers. The key is to treat privacy not as a one-time checklist but as a habit that grows with each interaction. Over months and years, these habits compound into real protection for your creative work, lesson plans, and personal notes. Start with practice one today and return to this list whenever you add a new tool to your kit.
+
 ## Credits
 
 Written in plain English by Asdale Dynamics, LLC. Copyright (c) 2026 Asdale Dynamics, LLC.

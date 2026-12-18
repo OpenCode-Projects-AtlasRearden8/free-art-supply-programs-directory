@@ -1,79 +1,107 @@
 # Freebies — Art Supply Directory
 
-Freebies is a small local-first project (Markdown + static HTML) that compiles free and low-cost art supply programs, material grants, and creative reuse centers for artists, students, and teachers who face cost barriers in Indiana and beyond.
+Freebies is a small local-first project (Markdown + static HTML) that compiles **free and low-cost art supply programs, material grants, and creative reuse centers** for artists, students, and teachers who face cost barriers. Built with plain English and no eligibility promises — just practical information you can act on.
 
 **Copyright (c) 2026 Asdale Dynamics, LLC.**  
 *Credit: Asdale Dynamics, LLC.*
 
+---
+
 ## What's inside
 
-- `data/art-supplies.md` — real free/low-cost paint, paper, canvas, clay, brushes, etc., by program.
-- `data/grants.md` — free and low-cost material grants and scholarships for artists and students.
-- `data/reuse-centers.md` — creative reuse centers, maker spaces, and community workshops where supplies can be picked up or shipped.
-- `docs/intro-guide-ai-tools.md` — beginner guide to AI tools, agents, MCP servers, local AI, free AI coding, GitHub, automation.
-- `docs/intro-guide-local-llm-utils.md` — beginner guide to local LLM utilities, offline inference, prompt tools.
-- `docs/intro-guide-privacy-agents.md` — beginner guide to privacy-focused AI agents, education only, no medical advice.
-- `link-verification.py` — link-checking routine that verifies URLs before publishing.
-- `tracker.html` — printable application tracker (print-friendly).
-- `scam_awareness.html` — scam-awareness page for free resources.
-- `index.html` — main static site landing page.
+```
+data/
+  art-supplies.md     — paint, paper, canvas, clay, brushes, etc.
+  grants.md           — material grants, scholarships, crowdfunding
+  reuse-centers.md    — creative reuse centers, makerspaces, pickup/shipping
 
-All content is plain English, written without eligibility promises. Every entry lists eligibility notes so users know what they need to qualify.
+docs/
+  intro-guide-ai-tools.md           — AI tools, agents, MCP, local AI, GitHub, automation
+  intro-guide-local-llm-utils.md    — local LLM utilities, offline inference, prompt tools
+  intro-guide-privacy-agents.md     — privacy-focused AI agents (education only)
+
+tools/
+  link_verification.py   — verifies every external URL in the data files
+  tracker.html           — printable application tracker (one A4 page)
+  scam_awareness.html    — scam check before you click any "free" link
+
+index.html               — main landing page
+```
+
+Every entry lists **supply type, region/where to find, eligibility notes, application steps, and pickup/shipping details**. No guarantees — just what's publicly available.
+
+---
 
 ## Quick start (copy-paste)
 
-Run the whole stack locally:
-
 ```bash
-git clone <repo-url>   # not needed; work in this folder directly
-```
+# 1. No install needed — just open the folder
+cd free-art-supply-programs-directory
 
-Then build the site and run the tests:
-
-```bash
-npm install            # installs static-site generators if you add one; here we use plain files
+# 2. Run the offline tests to verify everything works
 python3 -m pytest tests/ -v
+
+# 3. Serve the static site locally (optional)
+python3 -m http.server 8000
+# then open http://localhost:8000 in your browser
 ```
 
-### Usage examples
+That's it. No `npm install`, no build step, no secrets.
 
-1. **View the directory overview**
+---
 
-   Open `index.html` in any browser, or serve it:
-   ```bash
-   python3 -m http.server 8000   # from the project root
-   ```
-   Then visit `http://localhost:8000`.
+## Usage examples
 
-2. **Add / update an entry**
+### 1. Browse the directory
+Open `index.html` in any browser, or serve it:
+```bash
+python3 -m http.server 8000
+```
+Visit `http://localhost:8000` — you'll see links to all three data files and three guides.
 
-   Edit `data/<name>.md` directly with your keyboard or a text editor. The format is fixed:
+### 2. Add or update an entry
+Edit any file in `data/` with your text editor. The format is fixed:
 
-   ```
-   ## Title
+```markdown
+## Program Name
 
-   - **Supply type**: ...
-   - **Where to find**: ...
-   - **Eligibility**: ...
-   - **How to apply**: ...
-   - **Pickup / shipping**: ...
-   ```
+- **Supply type**: paint, brushes, canvas, clay, paper, etc.
+- **Where to find**: city, state / organization name / website
+- **Eligibility**: K-12 teachers, nonprofit orgs, individual artists, etc.
+- **How to apply**: step-by-step (link, form, phone, email)
+- **Pickup / shipping**: in-person, curbside, mail, or none listed
+```
 
-3. **Check links are alive**
+### 3. Verify links before sharing
+```bash
+python3 link_verification.py
+```
+Checks every `https://` URL in `data/*.md` and `docs/*.md`. Run it before you publish or share.
 
-   Run the verification script:
-   ```bash
-   python3 link_verification.py
-   ```
+### 4. Print the application tracker
+Open `tracker.html` and press **Ctrl+P**. Designed to fit on one A4 page.
 
-4. **Print the application tracker**
+### 5. Scan for scams first
+Open `scam_awareness.html` before clicking any "free art supplies" link. Red flags, safe practices, and a quick checklist.
 
-   Open `tracker.html` and print it (Ctrl+P). It is designed to fit on one A4 page.
+---
 
-5. **Scan for scams**
+## Why this exists
 
-   Visit `scam_awareness.html` before clicking any "free" link.
+Dylan Asdale (founder of Asdale Dynamics, LLC) is a registered nurse turned AI author. He wants practical tools that **work offline, cost nothing, and respect your privacy**. This directory started because real teachers and artists were spending hours on dead-end searches — this puts usable information in one place.
+
+---
 
 ## License
 
-See `LICENSE`. This project is distributed under the MIT license above, credited to Asdale Dynamics, LLC.
+See `LICENSE`. MIT license with the exact line:
+```
+Copyright (c) 2026 Asdale Dynamics, LLC
+```
+
+---
+
+## Credits
+
+Built with plain English, tested locally, no tracking.  
+Questions or corrections? Open an issue or edit the Markdown directly.

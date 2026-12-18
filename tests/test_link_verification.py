@@ -1,16 +1,36 @@
 #!/usr/bin/env python3
-"""Tests for link_verification.py and project structure."""
+"""Tests for link_verification.py and project structure (fully offline)."""
 from pathlib import Path
-import subprocess
-import sys
+import importlib.util
+from unittest.mock import patch, MagicMock
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
-def test_link_verification_runs():
-    """link_verification.py should execute without error on a known URL."""
-    result = subprocess.run([sys.executable, str(ROOT / "link_verification.py"), "https://www.amazon.com"], capture_output=True, text=True)
-    assert result.returncode == 0, f"link_verification failed: {result.stderr}"
+def load_link_verification():
+    spec = importlib.util.spec_from_file_location("link_verification", ROOT / "link_verification.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_check_url_ok_offline():
+    lv = load_link_verification()
+    fake_response = MagicMock()
+    fake_response.status = 200
+    fake_response.__enter__ = lambda self: self
+    fake_response.__exit__ = lambda self, *args: False
+    with patch("urllib.request.urlopen", return_value=fake_response):
+        ok, msg = lv.check_url("https://example.com")
+    assert ok is True
+    assert "200" in msg
+
+
+def test_check_url_fail_offline():
+    lv = load_link_verification()
+    with patch("urllib.request.urlopen", side_effect=Exception("connection failed")):
+        ok, msg = lv.check_url("https://example.com")
+    assert ok is False
 
 
 def test_no_todos_in_docs():
